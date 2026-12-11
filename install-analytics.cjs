@@ -1,0 +1,4 @@
+const fs=require('fs'),path=require('path');
+const root=__dirname;if(!fs.existsSync(path.join(root,'index.html'))||!fs.existsSync(path.join(root,'assets','site.js')))throw Error('Umiesc pliki w folderze Firma');
+const source=path.join(root,'analytics.js');fs.copyFileSync(source,path.join(root,'assets','analytics.js'));
+let n=0;function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('.')||e.name==='node_modules')continue;const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.html')){let s=fs.readFileSync(p,'utf8');if(s.includes('data-repsackk-analytics'))continue;const rel=path.relative(dir,path.join(root,'assets','analytics.js')).split(path.sep).join('/');if(!/<\/head>/i.test(s))continue;s=s.replace(/<\/head>/i,`<script defer data-repsackk-analytics src="${rel}"></script>\n</head>`);fs.writeFileSync(p,s);n++;}}}walk(root);console.log('Zaktualizowane strony: '+n);
