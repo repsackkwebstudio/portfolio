@@ -13,3 +13,16 @@ body.blackline .tile{border-top:3px solid var(--accent);border-radius:6px}body.b
 body.latavola .tile{border-radius:90px 90px 8px 8px}body.latavola .callout{background:#792e27;color:#fff;border:double 4px #d8c6b1}body.latavola .callout .button{background:#fff9ef;color:#792e27}body.latavola .experience{background:#f1e4d1;border-radius:4px}
 body:not(.studio) .booking form,body:not(.studio) .summary{border-radius:12px;box-shadow:0 10px 40px #0000000a}body:not(.studio) input,body:not(.studio) select,body:not(.studio) textarea{background:var(--bg);color:var(--fg);border:1px solid var(--line);min-height:48px}body:not(.studio) input::placeholder,body:not(.studio) textarea::placeholder{color:var(--muted);opacity:1}body:not(.studio) :focus-visible{outline:3px solid var(--accent);outline-offset:4px}body:not(.studio) .summary h2{overflow-wrap:anywhere}body:not(.studio) .zoom{border-radius:12px}body:not(.studio) .visual{background:var(--panel)}body:not(.studio) .split>div{min-width:0}body:not(.studio) .timeline article>span{font-weight:500}body:not(.studio) .navlinks a:not(.button):hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:650px){body:not(.studio) .hero{min-height:560px;padding:55px 6vw 100px;background-image:linear-gradient(0deg,#101510ee,#10151066),var(--hero)}body:not(.studio) .hero h1{font-size:clamp(38px,11vw,58px)}body:not(.studio) .herofoot{left:6%;right:6%;letter-spacing:1px}body:not(.studio) .experience{margin:0 4vw;padding:25px}body:not(.studio) .button{max-width:100%;white-space:normal}body:not(.studio) .navlinks{max-height:75vh;overflow:auto}body:not(.studio) .menulist article{gap:10px}}
+
+/* V5.1: explicit light surfaces and readable foregrounds. */
+body.tatry,body.latavola{color-scheme:only light;background:var(--bg);color:var(--fg)}
+body:is(.tatry,.latavola) :is(.intro,.editorial,.grid,.split,.timeline,.faq,.menusearch,.booking,.gallery,.photoessay){color:var(--fg)}
+body:is(.tatry,.latavola) :is(.intro,.editorial,.split,.timeline,.faq,.menusearch,.booking,.tile) :is(h1,h2,h3,h4,strong){color:var(--fg)}
+body:is(.tatry,.latavola) :is(.intro,.editorial,.split,.timeline,.faq,.menusearch,.booking,.tile) :is(p,.eyebrow,small){color:var(--muted)}
+body:is(.tatry,.latavola) :is(.tile,.tilebody,form,.summary){background:#fff;color:var(--fg)}
+body:is(.tatry,.latavola) header{background:var(--bg);color:var(--fg)}
+body:is(.tatry,.latavola) .hero{color-scheme:only dark;color:#fff}
+body:is(.tatry,.latavola) .hero :is(h1,p,.eyebrow,.quiet){color:#fff}
+body:is(.tatry,.latavola) .callout{color-scheme:only dark;color:#fff}
+body:is(.tatry,.latavola) .callout h2{color:#fff}
+body.tatry footer{color-scheme:only dark}
